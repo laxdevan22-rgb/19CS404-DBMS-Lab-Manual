@@ -63,6 +63,26 @@ Key Differences:
 **Expected Output:**  
 Square of 6 is 36
 
+## QUERY:
+```
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE PROCEDURE find_square(n IN NUMBER)
+IS
+    square NUMBER;
+BEGIN
+    square := n * n;
+
+    DBMS_OUTPUT.PUT_LINE('Square of ' || n || ' is ' || square);
+END;
+/
+```
+## OUTPUT:
+
+
+<img width="992" height="367" alt="644173008-3e3d61f4-2bcc-4d9b-9440-c0417dbf230f" src="https://github.com/user-attachments/assets/46bf3067-8a2d-4efb-8395-ba5d7037a5b2" />
+
+
 ---
 
 ## 2. Write a PL/SQL Function to Return the Factorial of a Number
@@ -77,6 +97,29 @@ Square of 6 is 36
 **Expected Output:**  
 Factorial of 5 is 120
 
+## QUERY:
+```
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE FUNCTION get_factorial(n IN NUMBER)
+RETURN NUMBER
+IS
+    fact NUMBER := 1;
+BEGIN
+    FOR i IN 1..n
+    LOOP
+        fact := fact * i;
+    END LOOP;
+
+    RETURN fact;
+END;
+/
+```
+## OUTPUT:
+
+<img width="1093" height="387" alt="644174464-b64c99f9-e97e-4d3d-966c-f98d3b04ebb5" src="https://github.com/user-attachments/assets/29ecd918-22ae-4914-b4f1-6b5bb3a9e82a" />
+
+
 ---
 
 ## 3. Write a PL/SQL Procedure to Check Whether a Number is Even or Odd
@@ -89,6 +132,27 @@ Factorial of 5 is 120
 
 **Expected Output:**  
 12 is Even
+
+## QUERY:
+```
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE PROCEDURE check_even_odd(n IN NUMBER)
+IS
+BEGIN
+    IF MOD(n, 2) = 0 THEN
+        DBMS_OUTPUT.PUT_LINE(n || ' is Even');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(n || ' is Odd');
+    END IF;
+END;
+/
+```
+
+## OUTPUT:
+
+<img width="1060" height="387" alt="644180112-5e636f52-00fb-43f6-891f-f1f1c9e191bb" src="https://github.com/user-attachments/assets/b9e9638e-6ad6-40e1-9c89-f4ec75291073" />
+
 
 ---
 
@@ -103,6 +167,33 @@ Factorial of 5 is 120
 
 **Expected Output:**  
 Reversed number of 1234 is 4321
+
+## QUERY:
+```
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE FUNCTION reverse_number(n IN NUMBER)
+RETURN NUMBER
+IS
+    num NUMBER := n;
+    rev NUMBER := 0;
+    digit NUMBER;
+BEGIN
+    WHILE num > 0
+    LOOP
+        digit := MOD(num, 10);
+        rev := rev * 10 + digit;
+        num := TRUNC(num / 10);
+    END LOOP;
+
+    RETURN rev;
+END;
+/
+```
+## OUTPUT:
+
+<img width="1055" height="383" alt="644176198-ccc245bd-dee2-40f9-a05c-3c214d87a4d8" src="https://github.com/user-attachments/assets/fd7c7767-be40-414f-91bc-2cafc7992113" />
+
 
 ---
 
@@ -121,6 +212,30 @@ Multiplication table of 5:
 5 x 3 = 15  
 ...  
 5 x 10 = 50
+
+## QUERY:
+```
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE PROCEDURE print_table(n IN NUMBER)
+IS
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Multiplication table of ' || n || ':');
+
+    FOR i IN 1..10
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(n || ' x ' || i || ' = ' || (n * i));
+    END LOOP;
+END;
+/
+```
+## OUTPUT:
+
+
+<img width="925" height="392" alt="644177217-3adb746f-f57e-4cf4-9763-d1853facf73f" src="https://github.com/user-attachments/assets/a5cd60c7-776a-43b9-9b76-b81a731f03d9" />
+
+
+
 
 ## RESULT
 Thus, the PL/SQL programs using procedures and functions were written, compiled, and executed successfully.
